@@ -1,0 +1,1684 @@
+
+/* =========================================
+   FIWER — COMPLETE DESIGN
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0c1118;
+    --bg-dark: #090c11;
+    --card: #141d28;
+    --gold: #e9b75e;
+    --gold-light: #ffd783;
+    --text: #f1f3f6;
+    --muted: #9da9b7;
+    --line: rgba(255,255,255,0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+section {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   1. ГЛАВНАЯ СЕКЦИЯ
+========================================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 35px 7% 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(233,183,94,0.08), transparent 35%),
+        linear-gradient(120deg, #0c1118, #090c11);
+}
+
+.background-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 10%;
+    right: -200px;
+    background: rgba(233,183,94,0.08);
+    filter: blur(120px);
+    pointer-events: none;
+}
+
+.hero-top {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--gold);
+    color: #101318;
+    border-radius: 4px;
+    font-size: 22px;
+}
+
+.top-label,
+.availability {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.availability-dot {
+    width: 8px;
+    height: 8px;
+    background: #71d5a2;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #71d5a2;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+    flex: 1;
+    padding: 70px 0;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.line {
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+    display: inline-block;
+}
+
+.hero-text h1 {
+    font-size: clamp(55px, 7vw, 105px);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -5px;
+}
+
+.hero-text h1 span,
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.hero-text h2 {
+    margin-top: 30px;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.hero-text h2 span {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.description {
+    max-width: 550px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.main-button {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 17px 23px;
+    background: var(--gold);
+    color: #101318;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.main-button span {
+    font-size: 19px;
+}
+
+.main-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(233,183,94,0.2);
+}
+
+.action-note {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Фотография */
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 550px;
+}
+
+.portrait-glow {
+    position: absolute;
+    width: 350px;
+    height: 500px;
+    background: rgba(233,183,94,0.15);
+    filter: blur(100px);
+}
+
+.portrait-frame {
+    position: relative;
+    z-index: 2;
+    width: 340px;
+    height: 470px;
+    padding: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(233,183,94,0.4);
+    border-radius: 5px;
+    transform: rotate(2deg);
+    transition: 0.5s;
+}
+
+.portrait-frame:hover {
+    transform: rotate(0deg) translateY(-8px);
+    border-color: var(--gold);
+}
+
+.portrait-top,
+.portrait-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.portrait-image {
+    position: relative;
+    width: 100%;
+    height: 345px;
+    overflow: hidden;
+    background: #192633;
+}
+
+.portrait-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.portrait-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 65%, rgba(9,12,17,0.6));
+}
+
+.portrait-bottom h3 {
+    font-size: 21px;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+
+.portrait-label {
+    color: var(--muted);
+    font-size: 8px;
+}
+
+.portrait-symbol {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.floating-card {
+    position: absolute;
+    z-index: 4;
+    right: -15px;
+    bottom: 80px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 20px;
+    background: #172330;
+    border: 1px solid var(--line);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.card-icon {
+    font-size: 27px;
+    color: var(--gold);
+}
+
+.floating-card strong {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.floating-card p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.visual-number {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: rgba(233,183,94,0.15);
+    font-size: 100px;
+    font-weight: 800;
+}
+
+.side-label {
+    position: absolute;
+    right: -45px;
+    top: 50%;
+    transform: rotate(90deg);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+}
+
+.bottom-left,
+.bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.bottom-line {
+    width: 25px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.bottom-year {
+    color: var(--gold);
+}
+
+/* =========================================
+   2. МОБИЛЬНОЕ МЕНЮ
+========================================= */
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.mobile-menu-btn span {
+    width: 27px;
+    height: 2px;
+    background: var(--gold);
+    transition: 0.3s;
+}
+
+.mobile-nav {
+    display: none;
+}
+
+/* =========================================
+   3. ЗИГЗАГОВЫЕ ПЕРЕХОДЫ
+========================================= */
+
+.section-divider {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 60px;
+    background: transparent;
+    margin: -1px 0;
+}
+
+.section-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================
+   4. ОБЩИЙ ЗАГОЛОВОК СЕКЦИЙ
+========================================= */
+
+.section-heading {
+    position: relative;
+    margin-bottom: 65px;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    max-width: 1000px;
+    font-size: clamp(38px, 5vw, 75px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -3px;
+}
+
+.section-heading p {
+    max-width: 700px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* =========================================
+   5. ВТОРАЯ СЕКЦИЯ — ДОСТИЖЕНИЯ
+========================================= */
+
+.achievements {
+    min-height: 100vh;
+    padding: 110px 7% 120px;
+    background:
+        radial-gradient(ellipse at 5% 30%, rgba(233,183,94,0.09), transparent 35%),
+        radial-gradient(ellipse at 95% 75%, rgba(93,119,190,0.09), transparent 35%),
+        #0c1118;
+}
+
+.achievements-glow {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    top: 15%;
+    right: -250px;
+    background: rgba(233,183,94,0.07);
+    filter: blur(120px);
+    pointer-events: none;
+}
+
+/* Заголовок достижений */
+
+.achievements .section-heading {
+    margin-bottom: 75px;
+}
+
+.achievements .section-heading h2 {
+    font-size: clamp(48px, 6vw, 88px);
+    letter-spacing: -4px;
+}
+
+.achievements .section-heading p {
+    max-width: 680px;
+}
+
+/* Сетка карточек */
+
+.achievement-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: center;
+}
+
+/* Карточки */
+
+.achievement-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 690px;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #192633, #101923);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 19px;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+
+    transition:
+        transform 0.6s cubic-bezier(.2,.8,.2,1),
+        border-color 0.5s,
+        box-shadow 0.5s;
+}
+
+/* Асимметричное расположение */
+
+.achievement-card:nth-child(1) {
+    transform: translateY(18px);
+}
+
+.achievement-card:nth-child(2) {
+    transform: translateY(-18px);
+}
+
+.achievement-card:nth-child(3) {
+    transform: translateY(18px);
+}
+
+.achievement-card:nth-child(1):hover,
+.achievement-card:nth-child(2):hover,
+.achievement-card:nth-child(3):hover {
+    transform: translateY(-20px);
+    border-color: rgba(233,183,94,0.65);
+    box-shadow:
+        0 35px 80px rgba(0,0,0,0.5),
+        0 0 40px rgba(233,183,94,0.08);
+}
+
+/* Световой эффект */
+
+.achievement-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(233,183,94,0.13),
+            transparent 40%,
+            rgba(110,150,220,0.08)
+        );
+
+    transition: opacity 0.5s;
+}
+
+.achievement-card:hover::before {
+    opacity: 1;
+}
+
+/* Верхняя графическая область */
+
+.achievement-art {
+    position: relative;
+    height: 310px;
+    min-height: 310px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.art-one {
+    background:
+        radial-gradient(circle at center, rgba(233,183,94,0.25), transparent 48%),
+        linear-gradient(135deg, #263440, #18232e);
+}
+
+.art-two {
+    background:
+        radial-gradient(circle at center, rgba(76,190,219,0.27), transparent 48%),
+        linear-gradient(135deg, #193641, #14242e);
+}
+
+.art-three {
+    background:
+        radial-gradient(circle at center, rgba(171,113,255,0.28), transparent 48%),
+        linear-gradient(135deg, #302641, #1d1b2e);
+}
+
+.art-number {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 3;
+
+    color: rgba(255,255,255,0.48);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.art-caption {
+    position: absolute;
+    bottom: 24px;
+    left: 25px;
+    z-index: 3;
+
+    color: rgba(255,255,255,0.65);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Первая карточка — золотые орбиты */
+
+.orbit {
+    position: absolute;
+    width: 220px;
+    height: 105px;
+    border: 1px solid rgba(233,183,94,0.45);
+    border-radius: 50%;
+    transition: transform 1s ease;
+}
+
+.orbit-one {
+    transform: rotate(0deg);
+}
+
+.orbit-two {
+    width: 170px;
+    height: 85px;
+    transform: rotate(0deg);
+}
+
+.art-center {
+    position: relative;
+    z-index: 3;
+
+    width: 110px;
+    height: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1c2a35;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    color: var(--gold);
+    font-size: 43px;
+
+    box-shadow:
+        0 0 35px rgba(233,183,94,0.25),
+        inset 0 0 25px rgba(233,183,94,0.08);
+
+    transition: transform 0.7s ease;
+}
+
+.achievement-card:hover .art-center {
+    transform: rotate(45deg) scale(1.13);
+}
+
+.achievement-card:hover .orbit-one {
+    transform: rotate(30deg) scale(1.22);
+}
+
+.achievement-card:hover .orbit-two {
+    transform: rotate(-30deg) scale(1.18);
+}
+
+/* Вторая карточка — команда */
+
+.team-circle {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+
+    border: 1px solid rgba(100,210,235,0.85);
+    border-radius: 50%;
+
+    background: rgba(100,210,235,0.05);
+    box-shadow: 0 0 20px rgba(100,210,235,0.12);
+
+    transition: transform 0.7s ease;
+}
+
+.circle-one {
+    transform: translate(-45px, -42px);
+}
+
+.circle-two {
+    transform: translate(45px, -42px);
+}
+
+.circle-three {
+    transform: translate(0, 48px);
+}
+
+.team-symbol {
+    position: relative;
+    z-index: 3;
+
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #65c8df;
+    border-radius: 50%;
+
+    background: #19313d;
+    color: #65c8df;
+    font-size: 42px;
+
+    box-shadow:
+        0 0 40px rgba(101,200,223,0.24),
+        inset 0 0 20px rgba(101,200,223,0.1);
+
+    transition: transform 0.6s ease;
+}
+
+.achievement-card:hover .team-symbol {
+    transform: scale(1.13) rotate(45deg);
+}
+
+.achievement-card:hover .circle-one {
+    transform: translate(-65px, -52px) scale(1.15);
+}
+
+.achievement-card:hover .circle-two {
+    transform: translate(65px, -52px) scale(1.15);
+}
+
+.achievement-card:hover .circle-three {
+    transform: translate(0, 65px) scale(1.15);
+}
+
+/* Третья карточка — цифровая геометрия */
+
+.cube {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+
+    border: 1px solid rgba(185,143,255,0.85);
+    transform: rotate(45deg);
+
+    transition: transform 0.8s ease;
+}
+
+.cube-one {
+    margin-left: -65px;
+    margin-top: -35px;
+}
+
+.cube-two {
+    margin-left: 65px;
+    margin-top: -35px;
+}
+
+.cube-three {
+    margin-top: 65px;
+}
+
+.achievement-card:hover .cube-one {
+    transform: rotate(90deg) translate(-15px, 0) scale(1.1);
+}
+
+.achievement-card:hover .cube-two {
+    transform: rotate(0deg) translate(15px, 0) scale(1.1);
+}
+
+.achievement-card:hover .cube-three {
+    transform: rotate(135deg) scale(1.15);
+}
+
+/* Нижняя часть карточек */
+
+.achievement-content {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 35px 32px 32px;
+}
+
+.achievement-category {
+    margin-bottom: 23px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.achievement-content h3 {
+    min-height: 65px;
+
+    color: var(--text);
+    font-size: 23px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.achievement-content p {
+    margin-top: 22px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+.achievement-link {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    margin-top: auto;
+    padding-top: 40px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    transition: 0.3s;
+}
+
+.achievement-link span {
+    font-size: 20px;
+    transition: transform 0.3s;
+}
+
+.achievement-link:hover {
+    color: var(--gold-light);
+}
+
+.achievement-link:hover span {
+    transform: translate(7px, -5px);
+}
+
+/* Нижняя строка */
+
+.achievements-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 95px;
+    padding-top: 28px;
+
+    border-top: 1px solid var(--line);
+}
+
+.achievements-bottom p,
+.achievements-bottom span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.achievements-bottom span {
+    color: var(--gold);
+}
+
+.bottom-decoration {
+    width: 30px;
+    height: 3px;
+    background: var(--gold);
+}
+
+/* =========================================
+   6. ТРЕТЬЯ СЕКЦИЯ — ТЕХНОЛОГИИ
+========================================= */
+
+.tech-stack {
+    min-height: 100vh;
+    padding: 110px 7%;
+    background:
+        radial-gradient(ellipse at 80% 60%, rgba(76,190,219,0.06), transparent 35%),
+        #090c11;
+}
+
+.tech-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    left: -200px;
+    top: 20%;
+    background: rgba(76,190,219,0.08);
+    filter: blur(120px);
+    pointer-events: none;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tech-card {
+    position: relative;
+    min-height: 245px;
+    padding: 30px;
+
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.tech-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    background: #192532;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+}
+
+.tech-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    border: 1px solid rgba(233,183,94,0.4);
+    border-radius: 10px;
+
+    color: var(--gold);
+    background: rgba(233,183,94,0.07);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition: 0.4s;
+}
+
+.tech-card:hover .tech-icon {
+    background: var(--gold);
+    color: #101318;
+    transform: rotate(-8deg);
+}
+
+.tech-card h3 {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.tech-card p {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   7. ЧЕТВЁРТАЯ СЕКЦИЯ — ОТЗЫВЫ
+========================================= */
+
+.feedback {
+    min-height: 100vh;
+    padding: 110px 7%;
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(233,183,94,0.08), transparent 35%),
+        #0c1118;
+}
+
+.feedback-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    right: -200px;
+    background: rgba(233,183,94,0.08);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.feedback-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.feedback-info {
+    position: relative;
+    padding: 35px 0;
+}
+
+.feedback-number {
+    color: rgba(233,183,94,0.12);
+    font-size: 130px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.feedback-info h3 {
+    margin-top: 15px;
+    color: var(--text);
+    font-size: clamp(35px, 4vw, 55px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.feedback-info > p {
+    max-width: 380px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.feedback-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    padding: 35px;
+
+    background: rgba(17,23,32,0.9);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.form-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--line);
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.feedback-form label {
+    margin: 18px 0 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: #0c1118;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(233,183,94,0.1);
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+    color: #687584;
+}
+
+.feedback-form select option {
+    background: #0c1118;
+    color: var(--text);
+}
+
+.feedback-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.feedback-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 25px;
+    padding: 17px 22px;
+
+    background: var(--gold);
+    border: none;
+    border-radius: 4px;
+
+    color: #101318;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.feedback-submit span {
+    font-size: 19px;
+}
+
+.feedback-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(233,183,94,0.2);
+}
+
+.form-caption {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+.feedback-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-top: 80px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   8. АНИМАЦИИ
+========================================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes rotateOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(233,183,94,0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 45px rgba(233,183,94,0.35);
+    }
+}
+
+.floating-card {
+    animation: float 5s ease-in-out infinite;
+}
+
+.art-center {
+    animation: glow 4s ease-in-out infinite;
+}
+
+.team-symbol {
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.cube-three {
+    animation: float 5s ease-in-out infinite;
+}
+
+/* =========================================
+   9. ПЛАНШЕТЫ
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .hero-content {
+        gap: 30px;
+    }
+
+    .achievement-cards {
+        gap: 17px;
+    }
+
+    .achievement-card {
+        min-height: 700px;
+    }
+
+    .achievement-content {
+        padding: 27px 23px;
+    }
+
+    .achievement-content h3 {
+        font-size: 20px;
+    }
+
+    .achievement-art {
+        height: 270px;
+        min-height: 270px;
+    }
+
+    .orbit {
+        width: 180px;
+    }
+
+    .cube {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* =========================================
+   10. МОБИЛЬНАЯ ВЕРСИЯ
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 25px 6%;
+    }
+
+    .hero-top {
+        padding-bottom: 18px;
+    }
+
+    .top-label,
+    .availability {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .mobile-nav {
+        position: absolute;
+        top: 85px;
+        left: 6%;
+        right: 6%;
+        z-index: 20;
+
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+
+        padding: 10px 20px;
+
+        background: #141d28;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: 0.3s;
+    }
+
+    .mobile-nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .mobile-nav-link {
+        padding: 16px 5px;
+        color: var(--text);
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-nav-link:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .mobile-menu-btn.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-btn.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        padding: 55px 0;
+        gap: 25px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(48px, 12vw, 75px);
+        letter-spacing: -3px;
+    }
+
+    .hero-text h2 {
+        font-size: 18px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .hero-visual {
+        min-height: 500px;
+    }
+
+    .portrait-frame {
+        width: 290px;
+        height: 440px;
+    }
+
+    .portrait-image {
+        height: 315px;
+    }
+
+    .floating-card {
+        right: -5px;
+        bottom: 60px;
+    }
+
+    .visual-number {
+        right: 10px;
+        font-size: 75px;
+    }
+
+    .side-label {
+        right: -35px;
+    }
+
+    .hero-bottom {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .bottom-left,
+    .bottom-right {
+        font-size: 8px;
+    }
+
+    .achievements,
+    .tech-stack,
+    .feedback {
+        padding: 85px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 39px;
+        letter-spacing: -2px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .achievement-cards {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .achievement-card:nth-child(1),
+    .achievement-card:nth-child(2),
+    .achievement-card:nth-child(3) {
+        transform: none;
+        min-height: 600px;
+    }
+
+    .achievement-card:nth-child(1):hover,
+    .achievement-card:nth-child(2):hover,
+    .achievement-card:nth-child(3):hover {
+        transform: translateY(-8px);
+    }
+
+    .achievement-art {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .achievement-content {
+        padding: 28px;
+    }
+
+    .achievement-content h3 {
+        min-height: auto;
+        font-size: 22px;
+    }
+
+    .achievement-content p {
+        margin-top: 15px;
+    }
+
+    .achievement-link {
+        margin-top: 30px;
+    }
+
+    .achievements-bottom {
+        flex-wrap: wrap;
+        margin-top: 45px;
+        font-size: 8px;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .tech-card {
+        min-height: 210px;
+    }
+
+    .feedback-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .feedback-info {
+        padding: 0;
+    }
+
+    .feedback-number {
+        font-size: 90px;
+    }
+
+    .feedback-info h3 {
+        font-size: 38px;
+    }
+
+    .feedback-form {
+        padding: 22px;
+    }
+
+    .form-top {
+        font-size: 8px;
+    }
+
+    .feedback-bottom {
+        flex-wrap: wrap;
+        margin-top: 45px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .section-divider {
+        height: 35px;
+    }
+}
+
+/* =========================================
+   11. МАЛЕНЬКИЕ ЭКРАНЫ
+========================================= */
+
+@media (max-width: 400px) {
+
+    .hero-text h1 {
+        font-size: 43px;
+    }
+
+    .portrait-frame {
+        width: 260px;
+    }
+
+    .floating-card {
+        right: -10px;
+        padding: 12px;
+    }
+
+    .achievement-content {
+        padding: 22px;
+    }
+
+    .achievement-content h3 {
+        font-size: 19px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+}
+
+
+/* =========================================
+   FIWER — БОЛЬШИЕ ЗИГЗАГОВЫЕ ПЕРЕХОДЫ
+========================================= */
+
+.hero,
+.achievements,
+.tech-stack,
+.feedback {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Общая форма зигзага */
+
+.hero::after,
+.achievements::after,
+.tech-stack::after,
+.feedback::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 45px;
+    z-index: 5;
+    pointer-events: none;
+
+    clip-path: polygon(
+        0 0,
+        5% 100%,
+        10% 0,
+        15% 100%,
+        20% 0,
+        25% 100%,
+        30% 0,
+        35% 100%,
+        40% 0,
+        45% 100%,
+        50% 0,
+        55% 100%,
+        60% 0,
+        65% 100%,
+        70% 0,
+        75% 100%,
+        80% 0,
+        85% 100%,
+        90% 0,
+        95% 100%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* Переход 1 -> 2 */
+
+.hero::after {
+    background: #0c1118;
+}
+
+/* Переход 2 -> 3 */
+
+.achievements::after {
+    background: #090c11;
+}
+
+/* Переход 3 -> 4 */
+
+.tech-stack::after {
+    background: #0c1118;
+}
+
+/* Нижний декоративный край последней секции */
+
+.feedback::after {
+    background: #090c11;
+}
+
+/* Чтобы содержимое не попадало под зигзаг */
+
+.hero,
+.achievements,
+.tech-stack,
+.feedback {
+    padding-bottom: 75px;
+}
+
+/* Убираем старые разделители, если они остались в HTML */
+
+.section-divider {
+    display: none;
+}
